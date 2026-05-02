@@ -1,0 +1,30 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.pdb
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+
+# Build results
+[Bb]in/
+[Oo]bj/
+*.dll
+*.exe
+*.log
+*.tmp
+
+# Rider/ReSharper
+*.sln.DotSettings.user
+*.resharper
+*.DotSettings.user
+
+# macOS
+.DS_Store

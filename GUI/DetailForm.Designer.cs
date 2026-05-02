@@ -1,0 +1,204 @@
+﻿namespace OOAD_CALENDAR.GUI
+{
+    partial class DetailForm
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            this.btnOK = new System.Windows.Forms.Button();
+            this.dtpEndTime = new System.Windows.Forms.DateTimePicker();
+            this.dtpStartTime = new System.Windows.Forms.DateTimePicker();
+            this.rtbDescription = new System.Windows.Forms.RichTextBox();
+            this.tbLocation = new System.Windows.Forms.TextBox();
+            this.lbDescription = new System.Windows.Forms.Label();
+            this.tbName = new System.Windows.Forms.TextBox();
+            this.lbEndTime = new System.Windows.Forms.Label();
+            this.lbLocation = new System.Windows.Forms.Label();
+            this.lbStartTime = new System.Windows.Forms.Label();
+            this.lbName = new System.Windows.Forms.Label();
+            this.ListAddedUser = new System.Windows.Forms.ListBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // btnOK
+            // 
+            this.btnOK.Location = new System.Drawing.Point(599, 370);
+            this.btnOK.Name = "btnOK";
+            this.btnOK.Size = new System.Drawing.Size(98, 26);
+            this.btnOK.TabIndex = 38;
+            this.btnOK.Text = "OK";
+            this.btnOK.UseVisualStyleBackColor = true;
+            // 
+            // dtpEndTime
+            // 
+            this.dtpEndTime.Enabled = false;
+            this.dtpEndTime.Location = new System.Drawing.Point(117, 380);
+            this.dtpEndTime.Name = "dtpEndTime";
+            this.dtpEndTime.Size = new System.Drawing.Size(200, 22);
+            this.dtpEndTime.TabIndex = 36;
+            // 
+            // dtpStartTime
+            // 
+            this.dtpStartTime.Enabled = false;
+            this.dtpStartTime.Location = new System.Drawing.Point(117, 339);
+            this.dtpStartTime.Name = "dtpStartTime";
+            this.dtpStartTime.Size = new System.Drawing.Size(200, 22);
+            this.dtpStartTime.TabIndex = 37;
+            // 
+            // rtbDescription
+            // 
+            this.rtbDescription.Enabled = false;
+            this.rtbDescription.Location = new System.Drawing.Point(41, 215);
+            this.rtbDescription.Name = "rtbDescription";
+            this.rtbDescription.Size = new System.Drawing.Size(259, 96);
+            this.rtbDescription.TabIndex = 35;
+            this.rtbDescription.Text = "";
+            // 
+            // tbLocation
+            // 
+            this.tbLocation.Enabled = false;
+            this.tbLocation.Location = new System.Drawing.Point(41, 149);
+            this.tbLocation.Name = "tbLocation";
+            this.tbLocation.Size = new System.Drawing.Size(259, 22);
+            this.tbLocation.TabIndex = 32;
+            // 
+            // lbDescription
+            // 
+            this.lbDescription.AutoSize = true;
+            this.lbDescription.Location = new System.Drawing.Point(38, 187);
+            this.lbDescription.Name = "lbDescription";
+            this.lbDescription.Size = new System.Drawing.Size(78, 16);
+            this.lbDescription.TabIndex = 27;
+            this.lbDescription.Text = "Description:";
+            // 
+            // tbName
+            // 
+            this.tbName.Enabled = false;
+            this.tbName.Location = new System.Drawing.Point(41, 80);
+            this.tbName.Name = "tbName";
+            this.tbName.Size = new System.Drawing.Size(259, 22);
+            this.tbName.TabIndex = 33;
+            // 
+            // lbEndTime
+            // 
+            this.lbEndTime.AutoSize = true;
+            this.lbEndTime.Location = new System.Drawing.Point(38, 380);
+            this.lbEndTime.Name = "lbEndTime";
+            this.lbEndTime.Size = new System.Drawing.Size(59, 16);
+            this.lbEndTime.TabIndex = 28;
+            this.lbEndTime.Text = "End time";
+            // 
+            // lbLocation
+            // 
+            this.lbLocation.AutoSize = true;
+            this.lbLocation.Location = new System.Drawing.Point(38, 120);
+            this.lbLocation.Name = "lbLocation";
+            this.lbLocation.Size = new System.Drawing.Size(61, 16);
+            this.lbLocation.TabIndex = 29;
+            this.lbLocation.Text = "Location:";
+            // 
+            // lbStartTime
+            // 
+            this.lbStartTime.AutoSize = true;
+            this.lbStartTime.Location = new System.Drawing.Point(38, 339);
+            this.lbStartTime.Name = "lbStartTime";
+            this.lbStartTime.Size = new System.Drawing.Size(62, 16);
+            this.lbStartTime.TabIndex = 30;
+            this.lbStartTime.Text = "Start time";
+            // 
+            // lbName
+            // 
+            this.lbName.AutoSize = true;
+            this.lbName.Location = new System.Drawing.Point(38, 51);
+            this.lbName.Name = "lbName";
+            this.lbName.Size = new System.Drawing.Size(124, 16);
+            this.lbName.TabIndex = 31;
+            this.lbName.Text = "Name appointment:";
+            // 
+            // ListAddedUser
+            // 
+            this.ListAddedUser.Enabled = false;
+            this.ListAddedUser.FormattingEnabled = true;
+            this.ListAddedUser.ItemHeight = 16;
+            this.ListAddedUser.Location = new System.Drawing.Point(339, 30);
+            this.ListAddedUser.Name = "ListAddedUser";
+            this.ListAddedUser.Size = new System.Drawing.Size(144, 372);
+            this.ListAddedUser.TabIndex = 43;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::OOAD_CALENDAR.Properties.Resources.a1;
+            this.pictureBox1.Location = new System.Drawing.Point(535, 107);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(223, 204);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 34;
+            this.pictureBox1.TabStop = false;
+            // 
+            // DetailForm
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.ListAddedUser);
+            this.Controls.Add(this.btnOK);
+            this.Controls.Add(this.dtpEndTime);
+            this.Controls.Add(this.dtpStartTime);
+            this.Controls.Add(this.rtbDescription);
+            this.Controls.Add(this.pictureBox1);
+            this.Controls.Add(this.tbLocation);
+            this.Controls.Add(this.lbDescription);
+            this.Controls.Add(this.tbName);
+            this.Controls.Add(this.lbEndTime);
+            this.Controls.Add(this.lbLocation);
+            this.Controls.Add(this.lbStartTime);
+            this.Controls.Add(this.lbName);
+            this.Name = "DetailForm";
+            this.Text = "DetailForm";
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        #endregion
+
+        private System.Windows.Forms.Button btnOK;
+        private System.Windows.Forms.DateTimePicker dtpEndTime;
+        private System.Windows.Forms.DateTimePicker dtpStartTime;
+        private System.Windows.Forms.RichTextBox rtbDescription;
+        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.TextBox tbLocation;
+        private System.Windows.Forms.Label lbDescription;
+        private System.Windows.Forms.TextBox tbName;
+        private System.Windows.Forms.Label lbEndTime;
+        private System.Windows.Forms.Label lbLocation;
+        private System.Windows.Forms.Label lbStartTime;
+        private System.Windows.Forms.Label lbName;
+        private System.Windows.Forms.ListBox ListAddedUser;
+    }
+}
