@@ -17,5 +17,6 @@ namespace OOAD_CALENDAR.MODEL
         [Required]
         public string password { get; set; }
 
+        public virtual ICollection<Meeting> meetings { get; set; }
     }
 }

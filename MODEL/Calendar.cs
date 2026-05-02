@@ -15,7 +15,7 @@ namespace OOAD_CALENDAR.MODEL
 
     {
         [Key]
-        public Guid calendarID { get; set; } = Guid.NewGuid();
+        public Guid calendarId { get; set; } = Guid.NewGuid();
         public string timeZone { get; set; } // số phút trước lịch họp
 
         public virtual Collection<Appointment> Appointments { get; set; }

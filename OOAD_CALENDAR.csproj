@@ -100,10 +100,15 @@
     <Compile Include="Migrations\202605020416562_InitialCreate.Designer.cs">
       <DependentUpon>202605020416562_InitialCreate.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202605020954559_AddUserTable.cs" />
+    <Compile Include="Migrations\202605020954559_AddUserTable.Designer.cs">
+      <DependentUpon>202605020954559_AddUserTable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="MODEL\Appointment.cs" />
     <Compile Include="MODEL\Calendar.cs" />
     <Compile Include="MODEL\GroupMeeting.cs" />
+    <Compile Include="MODEL\Meeting.cs" />
     <Compile Include="MODEL\Reminder.cs" />
     <Compile Include="MODEL\User.cs" />
     <Compile Include="OOAD_CALENDAR_DB.cs" />
@@ -129,6 +134,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202605020416562_InitialCreate.resx">
       <DependentUpon>202605020416562_InitialCreate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202605020954559_AddUserTable.resx">
+      <DependentUpon>202605020954559_AddUserTable.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

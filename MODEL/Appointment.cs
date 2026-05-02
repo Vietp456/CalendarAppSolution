@@ -13,7 +13,7 @@ namespace OOAD_CALENDAR.MODEL
     public class Appointment
     {
         [Key]
-        public Guid appointmentID { get; set; } = Guid.NewGuid();
+        public Guid appoitmentId { get; set; } = Guid.NewGuid();
 
         [Column("Name")]
         [Required]
@@ -27,8 +27,8 @@ namespace OOAD_CALENDAR.MODEL
         [Required]
         public DateTime endTime { get; set; }
 
-        public Guid calendarID { get; set; }
-        [ForeignKey("calendarID")]
+        public Guid calendarId { get; set; }
+        [ForeignKey("calendarId")]
         public virtual Calendar calendar { get; set; }
 
 

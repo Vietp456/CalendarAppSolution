@@ -26,11 +26,22 @@ namespace OOAD_CALENDAR
         public virtual DbSet<Appointment> Appointments { get; set; }
         public virtual DbSet<Reminder> Reminders { get; set; }
         public virtual DbSet<GroupMeeting> GroupMeetings { get; set; }
+
+        public virtual DbSet<Meeting> Meetings { get; set; }
+
+        protected override void OnModelCreating(DbModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+
+            modelBuilder.Entity<Meeting>()
+                .HasRequired(m => m.user)
+                .WithMany(u => u.meetings)
+                .HasForeignKey(m => m.userId)
+                .WillCascadeOnDelete(false);
+        }
+
+        
     }
 
-    //public class MyEntity
-    //{
-    //    public int Id { get; set; }
-    //    public string Name { get; set; }
-    //}
 }
