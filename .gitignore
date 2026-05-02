@@ -1,30 +1,26 @@
-# Visual Studio
+@'
+# Visual Studio cache
 .vs/
 *.suo
 *.user
 *.userosscache
 *.sln.docstates
-*.pdb
-*.ncb
-*.opendb
-*.opensdf
-*.sdf
-*.cachefile
-*.VC.db
-*.VC.VC.opendb
 
-# Build results
+# Build outputs
 [Bb]in/
 [Oo]bj/
 *.dll
 *.exe
+*.pdb
 *.log
 *.tmp
 
-# Rider/ReSharper
-*.sln.DotSettings.user
-*.resharper
-*.DotSettings.user
+# NuGet packages
+packages/
+*.nupkg
 
-# macOS
+# IDE & OS
+.idea/
+.vscode/
 .DS_Store
+'@ | Set-Content -Path .gitignore
