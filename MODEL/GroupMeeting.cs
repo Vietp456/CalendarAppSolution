@@ -25,6 +25,10 @@ namespace OOAD_CALENDAR.MODEL
         public DateTime startTime { get; set; }
         [Required]
         public DateTime endTime { get; set; }
+        public int? alertTime { get; set; }
+
+        public Guid hostId { get; set; }
+
         public virtual ICollection<Meeting>  meetings { get; set; }
     }
 }

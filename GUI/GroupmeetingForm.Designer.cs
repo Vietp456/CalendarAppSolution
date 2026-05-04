@@ -45,6 +45,8 @@
             this.lbAddUser = new System.Windows.Forms.Label();
             this.ListAddedUser = new System.Windows.Forms.ListBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.cbReminder = new System.Windows.Forms.ComboBox();
+            this.lbReminder = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -56,6 +58,7 @@
             this.btnOK.TabIndex = 38;
             this.btnOK.Text = "OK";
             this.btnOK.UseVisualStyleBackColor = true;
+            this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // btnCancel
             // 
@@ -65,6 +68,7 @@
             this.btnCancel.TabIndex = 39;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // btDelete
             // 
@@ -192,11 +196,30 @@
             this.pictureBox1.TabIndex = 34;
             this.pictureBox1.TabStop = false;
             // 
+            // cbReminder
+            // 
+            this.cbReminder.FormattingEnabled = true;
+            this.cbReminder.Location = new System.Drawing.Point(411, 329);
+            this.cbReminder.Name = "cbReminder";
+            this.cbReminder.Size = new System.Drawing.Size(121, 24);
+            this.cbReminder.TabIndex = 44;
+            // 
+            // lbReminder
+            // 
+            this.lbReminder.AutoSize = true;
+            this.lbReminder.Location = new System.Drawing.Point(336, 333);
+            this.lbReminder.Name = "lbReminder";
+            this.lbReminder.Size = new System.Drawing.Size(69, 16);
+            this.lbReminder.TabIndex = 43;
+            this.lbReminder.Text = "Reminder:";
+            // 
             // GroupmeetingForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.cbReminder);
+            this.Controls.Add(this.lbReminder);
             this.Controls.Add(this.ListAddedUser);
             this.Controls.Add(this.cbbAddUser);
             this.Controls.Add(this.btnOK);
@@ -214,7 +237,10 @@
             this.Controls.Add(this.lbStartTime);
             this.Controls.Add(this.lbAddUser);
             this.Controls.Add(this.lbName);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
             this.Name = "GroupmeetingForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "GroupmeetingForm";
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
@@ -241,5 +267,7 @@
         private System.Windows.Forms.ComboBox cbbAddUser;
         private System.Windows.Forms.Label lbAddUser;
         private System.Windows.Forms.ListBox ListAddedUser;
+        private System.Windows.Forms.ComboBox cbReminder;
+        private System.Windows.Forms.Label lbReminder;
     }
 }

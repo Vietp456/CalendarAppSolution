@@ -33,10 +33,6 @@
             this.toolStrip1 = new System.Windows.Forms.ToolStrip();
             this.btnCreateApoint = new System.Windows.Forms.ToolStripButton();
             this.btnCreateGroup = new System.Windows.Forms.ToolStripButton();
-            this.ddbShowBy = new System.Windows.Forms.ToolStripDropDownButton();
-            this.btnDay = new System.Windows.Forms.ToolStripMenuItem();
-            this.btnWeek = new System.Windows.Forms.ToolStripMenuItem();
-            this.btnMonth = new System.Windows.Forms.ToolStripMenuItem();
             this.btnToday = new System.Windows.Forms.ToolStripButton();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
@@ -57,15 +53,18 @@
             // 
             // toolStrip1
             // 
+            this.toolStrip1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.toolStrip1.Dock = System.Windows.Forms.DockStyle.None;
             this.toolStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.btnCreateApoint,
             this.btnCreateGroup,
-            this.ddbShowBy,
             this.btnToday});
             this.toolStrip1.Location = new System.Drawing.Point(0, 0);
             this.toolStrip1.Name = "toolStrip1";
-            this.toolStrip1.Size = new System.Drawing.Size(1200, 27);
+            this.toolStrip1.Size = new System.Drawing.Size(370, 27);
             this.toolStrip1.TabIndex = 4;
             this.toolStrip1.Text = "toolStrip1";
             // 
@@ -75,8 +74,9 @@
             this.btnCreateApoint.Image = ((System.Drawing.Image)(resources.GetObject("btnCreateApoint.Image")));
             this.btnCreateApoint.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.btnCreateApoint.Name = "btnCreateApoint";
-            this.btnCreateApoint.Size = new System.Drawing.Size(146, 24);
-            this.btnCreateApoint.Text = "Create appointment";
+            this.btnCreateApoint.Size = new System.Drawing.Size(148, 24);
+            this.btnCreateApoint.Text = "Create Appointment";
+            this.btnCreateApoint.Click += new System.EventHandler(this.btnCreateApoint_Click);
             // 
             // btnCreateGroup
             // 
@@ -84,40 +84,9 @@
             this.btnCreateGroup.Image = ((System.Drawing.Image)(resources.GetObject("btnCreateGroup.Image")));
             this.btnCreateGroup.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.btnCreateGroup.Name = "btnCreateGroup";
-            this.btnCreateGroup.Size = new System.Drawing.Size(155, 24);
-            this.btnCreateGroup.Text = "Create groupmeeting";
-            // 
-            // ddbShowBy
-            // 
-            this.ddbShowBy.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
-            this.ddbShowBy.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.btnDay,
-            this.btnWeek,
-            this.btnMonth});
-            this.ddbShowBy.Image = ((System.Drawing.Image)(resources.GetObject("ddbShowBy.Image")));
-            this.ddbShowBy.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ddbShowBy.Name = "ddbShowBy";
-            this.ddbShowBy.Size = new System.Drawing.Size(79, 24);
-            this.ddbShowBy.Text = "Show by";
-            this.ddbShowBy.Click += new System.EventHandler(this.ddbShowBy_Click);
-            // 
-            // btnDay
-            // 
-            this.btnDay.Name = "btnDay";
-            this.btnDay.Size = new System.Drawing.Size(224, 26);
-            this.btnDay.Text = "Day";
-            // 
-            // btnWeek
-            // 
-            this.btnWeek.Name = "btnWeek";
-            this.btnWeek.Size = new System.Drawing.Size(224, 26);
-            this.btnWeek.Text = "Week";
-            // 
-            // btnMonth
-            // 
-            this.btnMonth.Name = "btnMonth";
-            this.btnMonth.Size = new System.Drawing.Size(224, 26);
-            this.btnMonth.Text = "Month";
+            this.btnCreateGroup.Size = new System.Drawing.Size(156, 24);
+            this.btnCreateGroup.Text = "Create GroupMeeting";
+            this.btnCreateGroup.Click += new System.EventHandler(this.btnCreateGroup_Click);
             // 
             // btnToday
             // 
@@ -127,6 +96,7 @@
             this.btnToday.Name = "btnToday";
             this.btnToday.Size = new System.Drawing.Size(53, 24);
             this.btnToday.Text = "Today";
+            this.btnToday.Click += new System.EventHandler(this.btnToday_Click);
             // 
             // splitContainer1
             // 
@@ -147,6 +117,9 @@
             // 
             // dataGridView1
             // 
+            this.dataGridView1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Location = new System.Drawing.Point(12, 283);
             this.dataGridView1.Name = "dataGridView1";
@@ -166,7 +139,6 @@
             this.tlpCalendar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
             this.tlpCalendar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
             this.tlpCalendar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
-            this.tlpCalendar.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpCalendar.Location = new System.Drawing.Point(0, 0);
             this.tlpCalendar.Name = "tlpCalendar";
             this.tlpCalendar.RowCount = 25;
@@ -197,6 +169,7 @@
             this.tlpCalendar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 4F));
             this.tlpCalendar.Size = new System.Drawing.Size(837, 615);
             this.tlpCalendar.TabIndex = 1;
+            this.tlpCalendar.Paint += new System.Windows.Forms.PaintEventHandler(this.tlpCalendar_Paint);
             // 
             // MainForm
             // 
@@ -225,10 +198,6 @@
         private System.Windows.Forms.ToolStrip toolStrip1;
         private System.Windows.Forms.ToolStripButton btnCreateApoint;
         private System.Windows.Forms.ToolStripButton btnCreateGroup;
-        private System.Windows.Forms.ToolStripDropDownButton ddbShowBy;
-        private System.Windows.Forms.ToolStripMenuItem btnDay;
-        private System.Windows.Forms.ToolStripMenuItem btnWeek;
-        private System.Windows.Forms.ToolStripMenuItem btnMonth;
         private System.Windows.Forms.ToolStripButton btnToday;
         private System.Windows.Forms.SplitContainer splitContainer1;
         private System.Windows.Forms.DataGridView dataGridView1;

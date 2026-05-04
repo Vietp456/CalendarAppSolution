@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.llbFogotPass = new System.Windows.Forms.LinkLabel();
             this.tbCfPass = new System.Windows.Forms.TextBox();
             this.tbPass = new System.Windows.Forms.TextBox();
             this.tbName = new System.Windows.Forms.TextBox();
@@ -38,18 +37,10 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.lbWelcome = new System.Windows.Forms.Label();
             this.btnSignup = new System.Windows.Forms.Button();
+            this.linkLabel1 = new System.Windows.Forms.LinkLabel();
+            this.lbRegister = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
-            // 
-            // llbFogotPass
-            // 
-            this.llbFogotPass.AutoSize = true;
-            this.llbFogotPass.Location = new System.Drawing.Point(525, 364);
-            this.llbFogotPass.Name = "llbFogotPass";
-            this.llbFogotPass.Size = new System.Drawing.Size(108, 16);
-            this.llbFogotPass.TabIndex = 11;
-            this.llbFogotPass.TabStop = true;
-            this.llbFogotPass.Text = "Forgot password";
             // 
             // tbCfPass
             // 
@@ -95,9 +86,9 @@
             this.lbName.AutoSize = true;
             this.lbName.Location = new System.Drawing.Point(525, 112);
             this.lbName.Name = "lbName";
-            this.lbName.Size = new System.Drawing.Size(47, 16);
+            this.lbName.Size = new System.Drawing.Size(73, 16);
             this.lbName.TabIndex = 7;
-            this.lbName.Text = "Name:";
+            this.lbName.Text = "Username:";
             // 
             // pictureBox1
             // 
@@ -120,20 +111,42 @@
             // 
             // btnSignup
             // 
-            this.btnSignup.Location = new System.Drawing.Point(677, 361);
+            this.btnSignup.Location = new System.Drawing.Point(712, 350);
             this.btnSignup.Name = "btnSignup";
             this.btnSignup.Size = new System.Drawing.Size(75, 23);
             this.btnSignup.TabIndex = 12;
             this.btnSignup.Text = "Signup";
             this.btnSignup.UseVisualStyleBackColor = true;
+            this.btnSignup.Click += new System.EventHandler(this.btnSignup_Click);
             // 
-            // Signup
+            // linkLabel1
+            // 
+            this.linkLabel1.AutoSize = true;
+            this.linkLabel1.Location = new System.Drawing.Point(525, 369);
+            this.linkLabel1.Name = "linkLabel1";
+            this.linkLabel1.Size = new System.Drawing.Size(40, 16);
+            this.linkLabel1.TabIndex = 22;
+            this.linkLabel1.TabStop = true;
+            this.linkLabel1.Text = "Login";
+            this.linkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
+            // 
+            // lbRegister
+            // 
+            this.lbRegister.AutoSize = true;
+            this.lbRegister.Location = new System.Drawing.Point(525, 353);
+            this.lbRegister.Name = "lbRegister";
+            this.lbRegister.Size = new System.Drawing.Size(162, 16);
+            this.lbRegister.TabIndex = 25;
+            this.lbRegister.Text = "Already have an account?";
+            // 
+            // SignupForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.lbRegister);
+            this.Controls.Add(this.linkLabel1);
             this.Controls.Add(this.btnSignup);
-            this.Controls.Add(this.llbFogotPass);
             this.Controls.Add(this.tbCfPass);
             this.Controls.Add(this.tbPass);
             this.Controls.Add(this.tbName);
@@ -142,7 +155,10 @@
             this.Controls.Add(this.lbWelcome);
             this.Controls.Add(this.lbName);
             this.Controls.Add(this.pictureBox1);
-            this.Name = "Signup";
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.Name = "SignupForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Signup";
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
@@ -151,8 +167,6 @@
         }
 
         #endregion
-
-        private System.Windows.Forms.LinkLabel llbFogotPass;
         private System.Windows.Forms.TextBox tbCfPass;
         private System.Windows.Forms.TextBox tbPass;
         private System.Windows.Forms.TextBox tbName;
@@ -162,5 +176,7 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label lbWelcome;
         private System.Windows.Forms.Button btnSignup;
+        private System.Windows.Forms.LinkLabel linkLabel1;
+        private System.Windows.Forms.Label lbRegister;
     }
 }

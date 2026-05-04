@@ -44,6 +44,8 @@
             this.btDelete = new System.Windows.Forms.Button();
             this.btnOK = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
+            this.lbReminder = new System.Windows.Forms.Label();
+            this.cbReminder = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -161,6 +163,7 @@
             this.btnOK.TabIndex = 26;
             this.btnOK.Text = "OK";
             this.btnOK.UseVisualStyleBackColor = true;
+            this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // btnCancel
             // 
@@ -170,12 +173,32 @@
             this.btnCancel.TabIndex = 26;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
+            // 
+            // lbReminder
+            // 
+            this.lbReminder.AutoSize = true;
+            this.lbReminder.Location = new System.Drawing.Point(363, 341);
+            this.lbReminder.Name = "lbReminder";
+            this.lbReminder.Size = new System.Drawing.Size(69, 16);
+            this.lbReminder.TabIndex = 27;
+            this.lbReminder.Text = "Reminder:";
+            // 
+            // cbReminder
+            // 
+            this.cbReminder.FormattingEnabled = true;
+            this.cbReminder.Location = new System.Drawing.Point(438, 337);
+            this.cbReminder.Name = "cbReminder";
+            this.cbReminder.Size = new System.Drawing.Size(121, 24);
+            this.cbReminder.TabIndex = 28;
             // 
             // AppointmentForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.cbReminder);
+            this.Controls.Add(this.lbReminder);
             this.Controls.Add(this.btnOK);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btDelete);
@@ -190,7 +213,10 @@
             this.Controls.Add(this.lbLocation);
             this.Controls.Add(this.lbStartTime);
             this.Controls.Add(this.lbName);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
             this.Name = "AppointmentForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "AppointmentForm";
             this.Load += new System.EventHandler(this.AppointmentForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
@@ -216,5 +242,7 @@
         private System.Windows.Forms.Button btDelete;
         private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.Button btnCancel;
+        private System.Windows.Forms.Label lbReminder;
+        private System.Windows.Forms.ComboBox cbReminder;
     }
 }
