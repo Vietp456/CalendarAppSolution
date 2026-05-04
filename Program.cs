@@ -17,7 +17,9 @@ namespace OOAD_CALENDAR
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new AppointmentForm());
+            Application.Run(new LoginForm());
         }
     }
+
+   
 }

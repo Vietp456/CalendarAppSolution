@@ -14,11 +14,13 @@ namespace OOAD_CALENDAR.MODEL
         [Key]
         public Guid reminderID { get; set; } = Guid.NewGuid();
         public int timeBefore { get; set; }
-        public Guid appointmentId { get; set; }
+        public Guid? appointmentId { get; set; }
         [ForeignKey("appointmentId")]
         public virtual Appointment appointment { get; set; }
 
-
+        public Guid? groupMeetingId { get; set; }
+        [ForeignKey("groupMeetingId")]
+        public virtual GroupMeeting groupMeeting { get; set; }
 
     }
 }

@@ -11,28 +11,27 @@
                 "dbo.Appointment",
                 c => new
                     {
-                        appointmentID = c.Guid(nullable: false),
+                        appoitmentId = c.Guid(nullable: false),
                         Name = c.String(nullable: false, maxLength: 200),
                         location = c.String(),
                         description = c.String(),
                         startTime = c.DateTime(nullable: false),
                         endTime = c.DateTime(nullable: false),
-                        calendarID = c.Guid(nullable: false),
-                        Discriminator = c.String(nullable: false, maxLength: 128),
+                        calendarId = c.Guid(nullable: false),
                     })
-                .PrimaryKey(t => t.appointmentID)
-                .ForeignKey("dbo.Calendar", t => t.calendarID, cascadeDelete: true)
-                .Index(t => t.calendarID);
+                .PrimaryKey(t => t.appoitmentId)
+                .ForeignKey("dbo.Calendar", t => t.calendarId, cascadeDelete: true)
+                .Index(t => t.calendarId);
             
             CreateTable(
                 "dbo.Calendar",
                 c => new
                     {
-                        calendarID = c.Guid(nullable: false),
+                        calendarId = c.Guid(nullable: false),
                         timeZone = c.String(),
                         userId = c.Guid(nullable: false),
                     })
-                .PrimaryKey(t => t.calendarID)
+                .PrimaryKey(t => t.calendarId)
                 .ForeignKey("dbo.Users", t => t.userId, cascadeDelete: true)
                 .Index(t => t.userId);
             
@@ -43,11 +42,35 @@
                         userId = c.Guid(nullable: false),
                         name = c.String(nullable: false),
                         password = c.String(nullable: false),
-                        GroupMeeting_appointmentID = c.Guid(),
                     })
-                .PrimaryKey(t => t.userId)
-                .ForeignKey("dbo.Appointment", t => t.GroupMeeting_appointmentID)
-                .Index(t => t.GroupMeeting_appointmentID);
+                .PrimaryKey(t => t.userId);
+            
+            CreateTable(
+                "dbo.Meetings",
+                c => new
+                    {
+                        meetingId = c.Guid(nullable: false),
+                        userId = c.Guid(nullable: false),
+                        groupMeetingId = c.Guid(nullable: false),
+                    })
+                .PrimaryKey(t => t.meetingId)
+                .ForeignKey("dbo.GroupMeeting", t => t.groupMeetingId, cascadeDelete: true)
+                .ForeignKey("dbo.Users", t => t.userId)
+                .Index(t => t.userId)
+                .Index(t => t.groupMeetingId);
+            
+            CreateTable(
+                "dbo.GroupMeeting",
+                c => new
+                    {
+                        groupMeetingId = c.Guid(nullable: false),
+                        Name = c.String(nullable: false, maxLength: 200),
+                        location = c.String(),
+                        description = c.String(),
+                        startTime = c.DateTime(nullable: false),
+                        endTime = c.DateTime(nullable: false),
+                    })
+                .PrimaryKey(t => t.groupMeetingId);
             
             CreateTable(
                 "dbo.Reminder",
@@ -65,15 +88,19 @@
         
         public override void Down()
         {
-            DropForeignKey("dbo.Users", "GroupMeeting_appointmentID", "dbo.Appointment");
             DropForeignKey("dbo.Reminder", "appointmentId", "dbo.Appointment");
             DropForeignKey("dbo.Calendar", "userId", "dbo.Users");
-            DropForeignKey("dbo.Appointment", "calendarID", "dbo.Calendar");
+            DropForeignKey("dbo.Meetings", "userId", "dbo.Users");
+            DropForeignKey("dbo.Meetings", "groupMeetingId", "dbo.GroupMeeting");
+            DropForeignKey("dbo.Appointment", "calendarId", "dbo.Calendar");
             DropIndex("dbo.Reminder", new[] { "appointmentId" });
-            DropIndex("dbo.Users", new[] { "GroupMeeting_appointmentID" });
+            DropIndex("dbo.Meetings", new[] { "groupMeetingId" });
+            DropIndex("dbo.Meetings", new[] { "userId" });
             DropIndex("dbo.Calendar", new[] { "userId" });
-            DropIndex("dbo.Appointment", new[] { "calendarID" });
+            DropIndex("dbo.Appointment", new[] { "calendarId" });
             DropTable("dbo.Reminder");
+            DropTable("dbo.GroupMeeting");
+            DropTable("dbo.Meetings");
             DropTable("dbo.Users");
             DropTable("dbo.Calendar");
             DropTable("dbo.Appointment");

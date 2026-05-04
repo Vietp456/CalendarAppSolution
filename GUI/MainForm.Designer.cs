@@ -33,10 +33,6 @@
             this.toolStrip1 = new System.Windows.Forms.ToolStrip();
             this.btnCreateApoint = new System.Windows.Forms.ToolStripButton();
             this.btnCreateGroup = new System.Windows.Forms.ToolStripButton();
-            this.ddbShowBy = new System.Windows.Forms.ToolStripDropDownButton();
-            this.btnDay = new System.Windows.Forms.ToolStripMenuItem();
-            this.btnWeek = new System.Windows.Forms.ToolStripMenuItem();
-            this.btnMonth = new System.Windows.Forms.ToolStripMenuItem();
             this.btnToday = new System.Windows.Forms.ToolStripButton();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
@@ -61,7 +57,6 @@
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.btnCreateApoint,
             this.btnCreateGroup,
-            this.ddbShowBy,
             this.btnToday});
             this.toolStrip1.Location = new System.Drawing.Point(0, 0);
             this.toolStrip1.Name = "toolStrip1";
@@ -77,6 +72,7 @@
             this.btnCreateApoint.Name = "btnCreateApoint";
             this.btnCreateApoint.Size = new System.Drawing.Size(146, 24);
             this.btnCreateApoint.Text = "Create appointment";
+            this.btnCreateApoint.Click += new System.EventHandler(this.btnCreateApoint_Click);
             // 
             // btnCreateGroup
             // 
@@ -86,38 +82,7 @@
             this.btnCreateGroup.Name = "btnCreateGroup";
             this.btnCreateGroup.Size = new System.Drawing.Size(155, 24);
             this.btnCreateGroup.Text = "Create groupmeeting";
-            // 
-            // ddbShowBy
-            // 
-            this.ddbShowBy.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
-            this.ddbShowBy.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.btnDay,
-            this.btnWeek,
-            this.btnMonth});
-            this.ddbShowBy.Image = ((System.Drawing.Image)(resources.GetObject("ddbShowBy.Image")));
-            this.ddbShowBy.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ddbShowBy.Name = "ddbShowBy";
-            this.ddbShowBy.Size = new System.Drawing.Size(79, 24);
-            this.ddbShowBy.Text = "Show by";
-            this.ddbShowBy.Click += new System.EventHandler(this.ddbShowBy_Click);
-            // 
-            // btnDay
-            // 
-            this.btnDay.Name = "btnDay";
-            this.btnDay.Size = new System.Drawing.Size(224, 26);
-            this.btnDay.Text = "Day";
-            // 
-            // btnWeek
-            // 
-            this.btnWeek.Name = "btnWeek";
-            this.btnWeek.Size = new System.Drawing.Size(224, 26);
-            this.btnWeek.Text = "Week";
-            // 
-            // btnMonth
-            // 
-            this.btnMonth.Name = "btnMonth";
-            this.btnMonth.Size = new System.Drawing.Size(224, 26);
-            this.btnMonth.Text = "Month";
+            this.btnCreateGroup.Click += new System.EventHandler(this.btnCreateGroup_Click);
             // 
             // btnToday
             // 
@@ -127,6 +92,7 @@
             this.btnToday.Name = "btnToday";
             this.btnToday.Size = new System.Drawing.Size(53, 24);
             this.btnToday.Text = "Today";
+            this.btnToday.Click += new System.EventHandler(this.btnToday_Click);
             // 
             // splitContainer1
             // 
@@ -197,6 +163,7 @@
             this.tlpCalendar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 4F));
             this.tlpCalendar.Size = new System.Drawing.Size(837, 615);
             this.tlpCalendar.TabIndex = 1;
+            this.tlpCalendar.Paint += new System.Windows.Forms.PaintEventHandler(this.tlpCalendar_Paint);
             // 
             // MainForm
             // 
@@ -225,10 +192,6 @@
         private System.Windows.Forms.ToolStrip toolStrip1;
         private System.Windows.Forms.ToolStripButton btnCreateApoint;
         private System.Windows.Forms.ToolStripButton btnCreateGroup;
-        private System.Windows.Forms.ToolStripDropDownButton ddbShowBy;
-        private System.Windows.Forms.ToolStripMenuItem btnDay;
-        private System.Windows.Forms.ToolStripMenuItem btnWeek;
-        private System.Windows.Forms.ToolStripMenuItem btnMonth;
         private System.Windows.Forms.ToolStripButton btnToday;
         private System.Windows.Forms.SplitContainer splitContainer1;
         private System.Windows.Forms.DataGridView dataGridView1;

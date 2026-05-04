@@ -41,17 +41,22 @@
             this.lbName = new System.Windows.Forms.Label();
             this.ListAddedUser = new System.Windows.Forms.ListBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.cbReminder = new System.Windows.Forms.ComboBox();
+            this.lbReminder = new System.Windows.Forms.Label();
+            this.btDelete = new System.Windows.Forms.Button();
+            this.btEdit = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // btnOK
             // 
-            this.btnOK.Location = new System.Drawing.Point(599, 370);
+            this.btnOK.Location = new System.Drawing.Point(599, 380);
             this.btnOK.Name = "btnOK";
             this.btnOK.Size = new System.Drawing.Size(98, 26);
             this.btnOK.TabIndex = 38;
             this.btnOK.Text = "OK";
             this.btnOK.UseVisualStyleBackColor = true;
+            this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // dtpEndTime
             // 
@@ -74,7 +79,7 @@
             this.rtbDescription.Enabled = false;
             this.rtbDescription.Location = new System.Drawing.Point(41, 215);
             this.rtbDescription.Name = "rtbDescription";
-            this.rtbDescription.Size = new System.Drawing.Size(259, 96);
+            this.rtbDescription.Size = new System.Drawing.Size(259, 76);
             this.rtbDescription.TabIndex = 35;
             this.rtbDescription.Text = "";
             // 
@@ -159,11 +164,52 @@
             this.pictureBox1.TabIndex = 34;
             this.pictureBox1.TabStop = false;
             // 
+            // cbReminder
+            // 
+            this.cbReminder.FormattingEnabled = true;
+            this.cbReminder.Location = new System.Drawing.Point(113, 301);
+            this.cbReminder.Name = "cbReminder";
+            this.cbReminder.Size = new System.Drawing.Size(121, 24);
+            this.cbReminder.TabIndex = 46;
+            // 
+            // lbReminder
+            // 
+            this.lbReminder.AutoSize = true;
+            this.lbReminder.Location = new System.Drawing.Point(38, 305);
+            this.lbReminder.Name = "lbReminder";
+            this.lbReminder.Size = new System.Drawing.Size(69, 16);
+            this.lbReminder.TabIndex = 45;
+            this.lbReminder.Text = "Reminder:";
+            // 
+            // btDelete
+            // 
+            this.btDelete.Location = new System.Drawing.Point(535, 338);
+            this.btDelete.Name = "btDelete";
+            this.btDelete.Size = new System.Drawing.Size(75, 23);
+            this.btDelete.TabIndex = 47;
+            this.btDelete.Text = "Delete";
+            this.btDelete.UseVisualStyleBackColor = true;
+            this.btDelete.Click += new System.EventHandler(this.btDelete_Click);
+            // 
+            // btEdit
+            // 
+            this.btEdit.Location = new System.Drawing.Point(683, 338);
+            this.btEdit.Name = "btEdit";
+            this.btEdit.Size = new System.Drawing.Size(75, 23);
+            this.btEdit.TabIndex = 47;
+            this.btEdit.Text = "Edit";
+            this.btEdit.UseVisualStyleBackColor = true;
+            this.btEdit.Click += new System.EventHandler(this.btEdit_Click);
+            // 
             // DetailForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.btEdit);
+            this.Controls.Add(this.btDelete);
+            this.Controls.Add(this.cbReminder);
+            this.Controls.Add(this.lbReminder);
             this.Controls.Add(this.ListAddedUser);
             this.Controls.Add(this.btnOK);
             this.Controls.Add(this.dtpEndTime);
@@ -200,5 +246,9 @@
         private System.Windows.Forms.Label lbStartTime;
         private System.Windows.Forms.Label lbName;
         private System.Windows.Forms.ListBox ListAddedUser;
+        private System.Windows.Forms.ComboBox cbReminder;
+        private System.Windows.Forms.Label lbReminder;
+        private System.Windows.Forms.Button btDelete;
+        private System.Windows.Forms.Button btEdit;
     }
 }

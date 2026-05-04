@@ -7,13 +7,13 @@ namespace OOAD_CALENDAR.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.5.2")]
-    public sealed partial class AddUserTable : IMigrationMetadata
+    public sealed partial class addgrmeetingv1 : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddUserTable));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(addgrmeetingv1));
         
         string IMigrationMetadata.Id
         {
-            get { return "202605020954559_AddUserTable"; }
+            get { return "202605020838237_addgrmeeting-v1"; }
         }
         
         string IMigrationMetadata.Source

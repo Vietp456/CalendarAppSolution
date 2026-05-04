@@ -13,7 +13,7 @@ namespace OOAD_CALENDAR.MODEL
         [Key]
         public Guid userId { get; set; } = Guid.NewGuid();
         [Required]
-        public string name { get; set; }
+        public string username { get; set; }
         [Required]
         public string password { get; set; }
 
