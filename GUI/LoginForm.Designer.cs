@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.btnLogin = new System.Windows.Forms.Button();
-            this.llbFogotPass = new System.Windows.Forms.LinkLabel();
             this.tbPass = new System.Windows.Forms.TextBox();
             this.tbName = new System.Windows.Forms.TextBox();
             this.lbPassword = new System.Windows.Forms.Label();
@@ -50,16 +49,6 @@
             this.btnLogin.Text = "Login";
             this.btnLogin.UseVisualStyleBackColor = true;
             this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
-            // 
-            // llbFogotPass
-            // 
-            this.llbFogotPass.AutoSize = true;
-            this.llbFogotPass.Location = new System.Drawing.Point(524, 301);
-            this.llbFogotPass.Name = "llbFogotPass";
-            this.llbFogotPass.Size = new System.Drawing.Size(108, 16);
-            this.llbFogotPass.TabIndex = 21;
-            this.llbFogotPass.TabStop = true;
-            this.llbFogotPass.Text = "Forgot password";
             // 
             // tbPass
             // 
@@ -140,14 +129,16 @@
             this.Controls.Add(this.lbRegister);
             this.Controls.Add(this.linkLabel1);
             this.Controls.Add(this.btnLogin);
-            this.Controls.Add(this.llbFogotPass);
             this.Controls.Add(this.tbPass);
             this.Controls.Add(this.tbName);
             this.Controls.Add(this.lbPassword);
             this.Controls.Add(this.lbWelcome);
             this.Controls.Add(this.lbName);
             this.Controls.Add(this.pictureBox1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
             this.Name = "LoginForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Login";
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
@@ -158,7 +149,6 @@
         #endregion
 
         private System.Windows.Forms.Button btnLogin;
-        private System.Windows.Forms.LinkLabel llbFogotPass;
         private System.Windows.Forms.TextBox tbPass;
         private System.Windows.Forms.TextBox tbName;
         private System.Windows.Forms.Label lbPassword;

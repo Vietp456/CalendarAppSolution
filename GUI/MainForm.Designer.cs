@@ -53,6 +53,10 @@
             // 
             // toolStrip1
             // 
+            this.toolStrip1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.toolStrip1.Dock = System.Windows.Forms.DockStyle.None;
             this.toolStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.btnCreateApoint,
@@ -60,7 +64,7 @@
             this.btnToday});
             this.toolStrip1.Location = new System.Drawing.Point(0, 0);
             this.toolStrip1.Name = "toolStrip1";
-            this.toolStrip1.Size = new System.Drawing.Size(1200, 27);
+            this.toolStrip1.Size = new System.Drawing.Size(370, 27);
             this.toolStrip1.TabIndex = 4;
             this.toolStrip1.Text = "toolStrip1";
             // 
@@ -70,8 +74,8 @@
             this.btnCreateApoint.Image = ((System.Drawing.Image)(resources.GetObject("btnCreateApoint.Image")));
             this.btnCreateApoint.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.btnCreateApoint.Name = "btnCreateApoint";
-            this.btnCreateApoint.Size = new System.Drawing.Size(146, 24);
-            this.btnCreateApoint.Text = "Create appointment";
+            this.btnCreateApoint.Size = new System.Drawing.Size(148, 24);
+            this.btnCreateApoint.Text = "Create Appointment";
             this.btnCreateApoint.Click += new System.EventHandler(this.btnCreateApoint_Click);
             // 
             // btnCreateGroup
@@ -80,8 +84,8 @@
             this.btnCreateGroup.Image = ((System.Drawing.Image)(resources.GetObject("btnCreateGroup.Image")));
             this.btnCreateGroup.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.btnCreateGroup.Name = "btnCreateGroup";
-            this.btnCreateGroup.Size = new System.Drawing.Size(155, 24);
-            this.btnCreateGroup.Text = "Create groupmeeting";
+            this.btnCreateGroup.Size = new System.Drawing.Size(156, 24);
+            this.btnCreateGroup.Text = "Create GroupMeeting";
             this.btnCreateGroup.Click += new System.EventHandler(this.btnCreateGroup_Click);
             // 
             // btnToday
@@ -113,6 +117,9 @@
             // 
             // dataGridView1
             // 
+            this.dataGridView1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Location = new System.Drawing.Point(12, 283);
             this.dataGridView1.Name = "dataGridView1";
@@ -132,7 +139,6 @@
             this.tlpCalendar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
             this.tlpCalendar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
             this.tlpCalendar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
-            this.tlpCalendar.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpCalendar.Location = new System.Drawing.Point(0, 0);
             this.tlpCalendar.Name = "tlpCalendar";
             this.tlpCalendar.RowCount = 25;
