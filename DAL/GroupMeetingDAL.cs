@@ -84,8 +84,27 @@ namespace OOAD_CALENDAR.DAL
         {
             using (var context = new OOAD_CALENDAR_DB())
             {
+                var normalizedName = (name ?? string.Empty).Trim().ToLower();
                 return context.GroupMeetings.FirstOrDefault(g =>
-                g.name.ToLower() == name.ToLower() && g.startTime == startTime && g.endTime == endTime);
+                g.name.ToLower() == normalizedName && g.startTime == startTime && g.endTime == endTime);
+            }
+        }
+
+        public void RemoveUserFromOverlappingGroupMeetings(Guid userId, DateTime startTime, DateTime endTime)
+        {
+            using (var context = new OOAD_CALENDAR_DB())
+            {
+                var meetingsToRemove = context.Meetings
+                    .Include(m => m.groupMeeting)
+                    .Where(m => m.userId == userId &&
+                                !(m.groupMeeting.endTime <= startTime || m.groupMeeting.startTime >= endTime))
+                    .ToList();
+
+                if (meetingsToRemove.Count > 0)
+                {
+                    context.Meetings.RemoveRange(meetingsToRemove);
+                    context.SaveChanges();
+                }
             }
         }
 

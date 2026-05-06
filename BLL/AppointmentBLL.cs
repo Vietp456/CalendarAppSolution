@@ -27,6 +27,7 @@ namespace OOAD_CALENDAR.BLL
         private AppointmentDAL _appointmentDAL = new AppointmentDAL();
         private ReminderDAL _reminderDAL = new ReminderDAL();
         private ConflictDetectionBLL _conflictBLL = new ConflictDetectionBLL();
+        private GroupMeetingDAL _groupMeetingDAL = new GroupMeetingDAL();
         public AppointmentResult ProcessAddAppointment(Appointment newAppointment, bool isReplace = false, Guid? currentUserId = null)
         {
             //kiem tra ten hop le
@@ -71,6 +72,10 @@ namespace OOAD_CALENDAR.BLL
             else
             {
                 _appointmentDAL.DeleteOverlappingAppointments(newAppointment.calendarId, newAppointment.startTime, newAppointment.endTime);
+                if (currentUserId.HasValue && currentUserId.Value != Guid.Empty)
+                {
+                    _groupMeetingDAL.RemoveUserFromOverlappingGroupMeetings(currentUserId.Value, newAppointment.startTime, newAppointment.endTime);
+                }
             }
             newAppointment.appointmentId = Guid.NewGuid();
             _appointmentDAL.AddAppointment(newAppointment);

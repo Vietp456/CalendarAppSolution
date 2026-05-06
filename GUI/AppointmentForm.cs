@@ -124,6 +124,26 @@ namespace OOAD_CALENDAR.GUI
                 return;
             }
 
+            if (result.Status == AppointmentActionStatus.TimeConflict)
+            {
+                var prompt = MessageBox.Show(result.Message, "Time Conflict", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (prompt == DialogResult.Yes)
+                {
+                    var replaceResult = _appointmentBLL.ProcessAddAppointment(newAppt, true, GlobalContext.CurrentUserId);
+                    if (replaceResult.Status == AppointmentActionStatus.Success)
+                    {
+                        MessageBox.Show(replaceResult.Message);
+                        this.DialogResult = DialogResult.OK;
+                        this.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show(replaceResult.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
+                }
+                return;
+            }
+
             if (result.Status == AppointmentActionStatus.Success)
             {
                 MessageBox.Show(result.Message);
