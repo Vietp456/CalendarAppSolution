@@ -15,6 +15,7 @@ namespace OOAD_CALENDAR.GUI
     public partial class AppointmentForm : Form
     {
         private AppointmentBLL _appointmentBLL = new AppointmentBLL();
+        private GroupMeetingBLL _groupMeetingBLL = new GroupMeetingBLL();
 
         private bool _isEditMode = false;
         private Guid _editId;
@@ -100,7 +101,27 @@ namespace OOAD_CALENDAR.GUI
             else
             {
                 newAppt.calendarId = GlobalContext.CurrentCalendarId;
-                result = _appointmentBLL.ProcessAddAppointment(newAppt);
+                result = _appointmentBLL.ProcessAddAppointment(newAppt, false, GlobalContext.CurrentUserId);
+            }
+
+            if (result.Status == AppointmentActionStatus.ExactGroupMeetingMatch)
+            {
+                var prompt = MessageBox.Show(result.Message, "Join Group Meeting", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (prompt == DialogResult.Yes && result.IntendedGroupMeeting != null)
+                {
+                    var joinResult = _groupMeetingBLL.JoinGroupMeeting(result.IntendedGroupMeeting.groupMeetingId, GlobalContext.CurrentUserId, GlobalContext.CurrentCalendarId);
+                    if (joinResult.Status == AppointmentActionStatus.Success)
+                    {
+                        MessageBox.Show(joinResult.Message);
+                        this.DialogResult = DialogResult.OK;
+                        this.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show(joinResult.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
+                }
+                return;
             }
 
             if (result.Status == AppointmentActionStatus.Success)

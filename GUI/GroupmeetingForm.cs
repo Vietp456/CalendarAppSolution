@@ -27,11 +27,14 @@ namespace OOAD_CALENDAR.GUI
 
             SetupUI();
 
+            txtHost.Text = GlobalContext.CurrentUsername;
+
             dtpStartTime.Value = selectedTime;
             dtpEndTime.Value = selectedTime.AddHours(1);
 
             this.Load += GroupmeetingForm_Load;
-            cbbAddUser.SelectedIndexChanged += CbbAddUser_SelectedIndexChanged;
+            
+            
             //xoa user
             ListAddedUser.DoubleClick += ListAddedUser_DoubleClick;
         }
@@ -43,6 +46,9 @@ namespace OOAD_CALENDAR.GUI
 
             _isEditMode = true;
             _editId = meetingToEdit.groupMeetingId;
+
+            var hostUser = _userBLL.GetAllUsers().FirstOrDefault(u => u.userId == meetingToEdit.hostId);
+            txtHost.Text = hostUser != null ? hostUser.username : string.Empty;
 
             this.Text = "Edit Group Meeting";
             tbName.Text = meetingToEdit.name;
@@ -70,7 +76,7 @@ namespace OOAD_CALENDAR.GUI
             }
 
             this.Load += GroupmeetingForm_Load;
-            cbbAddUser.SelectedIndexChanged += CbbAddUser_SelectedIndexChanged;
+            
             ListAddedUser.DoubleClick += ListAddedUser_DoubleClick;
         }
 
@@ -86,6 +92,10 @@ namespace OOAD_CALENDAR.GUI
 
             ListAddedUser.DisplayMember = "username";
             ListAddedUser.ValueMember = "userId";
+           
+        
+           
+
         }
 
         private void btnOK_Click(object sender, EventArgs e)
@@ -165,6 +175,8 @@ namespace OOAD_CALENDAR.GUI
             // ListBox = Final Users
             ListAddedUser.DataSource = null;
             ListAddedUser.DataSource = _finalUsers.ToList();
+            ListAddedUser.DisplayMember = "username";
+            ListAddedUser.ValueMember = "userId";
 
             cbbAddUser.SelectedIndexChanged += CbbAddUser_SelectedIndexChanged;
         }
@@ -199,6 +211,38 @@ namespace OOAD_CALENDAR.GUI
             }
         }
 
+        private void cbbAddUser_TextUpdate(object sender, EventArgs e)
+        {
+            RefreshUserLists(cbbAddUser.Text.Trim());
+            cbbAddUser.DroppedDown = true;
+            Cursor.Current = Cursors.Default;
+        }
 
+        private void RefreshUserLists(string searchTerm = "")
+        {
+            cbbAddUser.SelectedIndexChanged -= CbbAddUser_SelectedIndexChanged;
+
+            int selectionStart = cbbAddUser.SelectionStart;
+            var availableUsers = _userBLL.GetListUsersBySearch(searchTerm).Where(u => u.userId != GlobalContext.CurrentUserId && !_finalUsers.Any(f => f.userId == u.userId)).ToList();
+
+            cbbAddUser.DataSource = null;
+            cbbAddUser.DataSource = availableUsers;
+            cbbAddUser.DisplayMember = "username";
+            cbbAddUser.ValueMember = "userId";
+            
+           
+            cbbAddUser.Text = searchTerm;
+            
+            cbbAddUser.SelectionStart = selectionStart;
+
+        
+            var finalIds = _finalUsers.Select(f => f.userId).ToList();
+            ListAddedUser.DataSource = null;
+            ListAddedUser.DataSource = _finalUsers.ToList();
+            ListAddedUser.DisplayMember = "username";
+            ListAddedUser.ValueMember = "userId";
+
+            cbbAddUser.SelectedIndexChanged += CbbAddUser_SelectedIndexChanged;
+        }
     }
 }

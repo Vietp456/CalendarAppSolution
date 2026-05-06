@@ -17,5 +17,14 @@ namespace OOAD_CALENDAR.BLL
         {
             return _userDAL.GetAllUsers();
         }
+
+        public List<User> GetListUsersBySearch(string search) 
+        {
+            return _userDAL.GetListUsersBySearch(search);
+        }
+        public User GetUserById(Guid id) {
+            return _userDAL.GetUserById(id);
+
+        }
     }
 }

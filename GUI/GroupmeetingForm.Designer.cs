@@ -47,35 +47,37 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.cbReminder = new System.Windows.Forms.ComboBox();
             this.lbReminder = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.txtHost = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // btnOK
             // 
-            this.btnOK.Location = new System.Drawing.Point(664, 385);
+            this.btnOK.Location = new System.Drawing.Point(664, 412);
             this.btnOK.Name = "btnOK";
             this.btnOK.Size = new System.Drawing.Size(98, 26);
-            this.btnOK.TabIndex = 38;
+            this.btnOK.TabIndex = 10;
             this.btnOK.Text = "OK";
             this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // btnCancel
             // 
-            this.btnCancel.Location = new System.Drawing.Point(411, 385);
+            this.btnCancel.Location = new System.Drawing.Point(411, 412);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(98, 26);
-            this.btnCancel.TabIndex = 39;
+            this.btnCancel.TabIndex = 8;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // btDelete
             // 
-            this.btDelete.Location = new System.Drawing.Point(541, 385);
+            this.btDelete.Location = new System.Drawing.Point(541, 412);
             this.btDelete.Name = "btDelete";
             this.btDelete.Size = new System.Drawing.Size(98, 26);
-            this.btDelete.TabIndex = 40;
+            this.btDelete.TabIndex = 9;
             this.btDelete.Text = "Delete";
             this.btDelete.UseVisualStyleBackColor = true;
             // 
@@ -84,21 +86,21 @@
             this.dtpEndTime.Location = new System.Drawing.Point(118, 368);
             this.dtpEndTime.Name = "dtpEndTime";
             this.dtpEndTime.Size = new System.Drawing.Size(200, 22);
-            this.dtpEndTime.TabIndex = 36;
+            this.dtpEndTime.TabIndex = 4;
             // 
             // dtpStartTime
             // 
             this.dtpStartTime.Location = new System.Drawing.Point(118, 327);
             this.dtpStartTime.Name = "dtpStartTime";
             this.dtpStartTime.Size = new System.Drawing.Size(200, 22);
-            this.dtpStartTime.TabIndex = 37;
+            this.dtpStartTime.TabIndex = 3;
             // 
             // rtbDescription
             // 
             this.rtbDescription.Location = new System.Drawing.Point(42, 203);
             this.rtbDescription.Name = "rtbDescription";
             this.rtbDescription.Size = new System.Drawing.Size(259, 96);
-            this.rtbDescription.TabIndex = 35;
+            this.rtbDescription.TabIndex = 2;
             this.rtbDescription.Text = "";
             // 
             // tbLocation
@@ -106,7 +108,7 @@
             this.tbLocation.Location = new System.Drawing.Point(42, 137);
             this.tbLocation.Name = "tbLocation";
             this.tbLocation.Size = new System.Drawing.Size(259, 22);
-            this.tbLocation.TabIndex = 32;
+            this.tbLocation.TabIndex = 1;
             // 
             // lbDescription
             // 
@@ -122,7 +124,7 @@
             this.tbName.Location = new System.Drawing.Point(42, 68);
             this.tbName.Name = "tbName";
             this.tbName.Size = new System.Drawing.Size(259, 22);
-            this.tbName.TabIndex = 33;
+            this.tbName.TabIndex = 0;
             // 
             // lbEndTime
             // 
@@ -162,11 +164,14 @@
             // 
             // cbbAddUser
             // 
+            this.cbbAddUser.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
             this.cbbAddUser.FormattingEnabled = true;
             this.cbbAddUser.Location = new System.Drawing.Point(367, 68);
             this.cbbAddUser.Name = "cbbAddUser";
             this.cbbAddUser.Size = new System.Drawing.Size(144, 24);
-            this.cbbAddUser.TabIndex = 41;
+            this.cbbAddUser.TabIndex = 5;
+            this.cbbAddUser.SelectedIndexChanged += new System.EventHandler(this.CbbAddUser_SelectedIndexChanged);
+            this.cbbAddUser.TextUpdate += new System.EventHandler(this.cbbAddUser_TextUpdate);
             // 
             // lbAddUser
             // 
@@ -181,10 +186,10 @@
             // 
             this.ListAddedUser.FormattingEnabled = true;
             this.ListAddedUser.ItemHeight = 16;
-            this.ListAddedUser.Location = new System.Drawing.Point(585, 53);
+            this.ListAddedUser.Location = new System.Drawing.Point(585, 137);
             this.ListAddedUser.Name = "ListAddedUser";
-            this.ListAddedUser.Size = new System.Drawing.Size(144, 308);
-            this.ListAddedUser.TabIndex = 42;
+            this.ListAddedUser.Size = new System.Drawing.Size(186, 244);
+            this.ListAddedUser.TabIndex = 7;
             // 
             // pictureBox1
             // 
@@ -199,25 +204,45 @@
             // cbReminder
             // 
             this.cbReminder.FormattingEnabled = true;
-            this.cbReminder.Location = new System.Drawing.Point(411, 329);
+            this.cbReminder.Location = new System.Drawing.Point(424, 345);
             this.cbReminder.Name = "cbReminder";
             this.cbReminder.Size = new System.Drawing.Size(121, 24);
-            this.cbReminder.TabIndex = 44;
+            this.cbReminder.TabIndex = 6;
             // 
             // lbReminder
             // 
             this.lbReminder.AutoSize = true;
-            this.lbReminder.Location = new System.Drawing.Point(336, 333);
+            this.lbReminder.Location = new System.Drawing.Point(349, 349);
             this.lbReminder.Name = "lbReminder";
             this.lbReminder.Size = new System.Drawing.Size(69, 16);
             this.lbReminder.TabIndex = 43;
             this.lbReminder.Text = "Reminder:";
             // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(585, 107);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(38, 16);
+            this.label2.TabIndex = 45;
+            this.label2.Text = "Host:";
+            // 
+            // txtHost
+            // 
+            this.txtHost.Location = new System.Drawing.Point(629, 105);
+            this.txtHost.Name = "txtHost";
+            this.txtHost.ReadOnly = true;
+            this.txtHost.Size = new System.Drawing.Size(142, 22);
+            this.txtHost.TabIndex = 46;
+            // 
             // GroupmeetingForm
             // 
+            this.AcceptButton = this.btnOK;
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.txtHost);
+            this.Controls.Add(this.label2);
             this.Controls.Add(this.cbReminder);
             this.Controls.Add(this.lbReminder);
             this.Controls.Add(this.ListAddedUser);
@@ -269,5 +294,7 @@
         private System.Windows.Forms.ListBox ListAddedUser;
         private System.Windows.Forms.ComboBox cbReminder;
         private System.Windows.Forms.Label lbReminder;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.TextBox txtHost;
     }
 }

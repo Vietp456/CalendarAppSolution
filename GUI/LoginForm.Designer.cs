@@ -42,61 +42,67 @@
             // 
             // btnLogin
             // 
-            this.btnLogin.Location = new System.Drawing.Point(711, 295);
+            this.btnLogin.Location = new System.Drawing.Point(676, 317);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(75, 28);
-            this.btnLogin.TabIndex = 22;
+            this.btnLogin.TabIndex = 2;
             this.btnLogin.Text = "Login";
             this.btnLogin.UseVisualStyleBackColor = true;
             this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
             // 
             // tbPass
             // 
-            this.tbPass.Location = new System.Drawing.Point(527, 251);
+            this.tbPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbPass.Location = new System.Drawing.Point(492, 250);
             this.tbPass.Name = "tbPass";
-            this.tbPass.Size = new System.Drawing.Size(259, 22);
-            this.tbPass.TabIndex = 19;
+            this.tbPass.PasswordChar = '*';
+            this.tbPass.Size = new System.Drawing.Size(259, 30);
+            this.tbPass.TabIndex = 1;
             // 
             // tbName
             // 
-            this.tbName.Location = new System.Drawing.Point(527, 175);
+            this.tbName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbName.Location = new System.Drawing.Point(492, 168);
             this.tbName.Name = "tbName";
-            this.tbName.Size = new System.Drawing.Size(259, 22);
-            this.tbName.TabIndex = 20;
+            this.tbName.Size = new System.Drawing.Size(259, 30);
+            this.tbName.TabIndex = 0;
             // 
             // lbPassword
             // 
             this.lbPassword.AutoSize = true;
-            this.lbPassword.Location = new System.Drawing.Point(524, 219);
+            this.lbPassword.Font = new System.Drawing.Font("Microsoft YaHei", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbPassword.Location = new System.Drawing.Point(488, 210);
             this.lbPassword.Name = "lbPassword";
-            this.lbPassword.Size = new System.Drawing.Size(70, 16);
+            this.lbPassword.Size = new System.Drawing.Size(90, 23);
             this.lbPassword.TabIndex = 15;
             this.lbPassword.Text = "Password:";
             // 
             // lbWelcome
             // 
             this.lbWelcome.AutoSize = true;
-            this.lbWelcome.Location = new System.Drawing.Point(609, 103);
+            this.lbWelcome.Font = new System.Drawing.Font("Microsoft YaHei", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbWelcome.Location = new System.Drawing.Point(547, 58);
             this.lbWelcome.Name = "lbWelcome";
-            this.lbWelcome.Size = new System.Drawing.Size(75, 16);
+            this.lbWelcome.Size = new System.Drawing.Size(184, 40);
             this.lbWelcome.TabIndex = 16;
-            this.lbWelcome.Text = "WELCOME";
+            this.lbWelcome.Text = "WELCOME ";
             // 
             // lbName
             // 
             this.lbName.AutoSize = true;
-            this.lbName.Location = new System.Drawing.Point(524, 141);
+            this.lbName.Font = new System.Drawing.Font("Microsoft YaHei", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbName.Location = new System.Drawing.Point(488, 132);
             this.lbName.Name = "lbName";
-            this.lbName.Size = new System.Drawing.Size(73, 16);
+            this.lbName.Size = new System.Drawing.Size(96, 23);
             this.lbName.TabIndex = 17;
             this.lbName.Text = "Username:";
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Image = global::OOAD_CALENDAR.Properties.Resources.a;
-            this.pictureBox1.Location = new System.Drawing.Point(51, 30);
+            this.pictureBox1.Image = global::OOAD_CALENDAR.Properties.Resources.b74ea63c0cf4b14ad3dbb0d01afae400;
+            this.pictureBox1.Location = new System.Drawing.Point(27, 31);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(389, 380);
+            this.pictureBox1.Size = new System.Drawing.Size(423, 380);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 13;
             this.pictureBox1.TabStop = false;
@@ -104,25 +110,28 @@
             // lbRegister
             // 
             this.lbRegister.AutoSize = true;
-            this.lbRegister.Location = new System.Drawing.Point(524, 359);
+            this.lbRegister.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbRegister.Location = new System.Drawing.Point(489, 382);
             this.lbRegister.Name = "lbRegister";
-            this.lbRegister.Size = new System.Drawing.Size(146, 16);
+            this.lbRegister.Size = new System.Drawing.Size(163, 18);
             this.lbRegister.TabIndex = 24;
             this.lbRegister.Text = "Don\'t have an account?";
             // 
             // linkLabel1
             // 
             this.linkLabel1.AutoSize = true;
-            this.linkLabel1.Location = new System.Drawing.Point(686, 359);
+            this.linkLabel1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.linkLabel1.Location = new System.Drawing.Point(671, 382);
             this.linkLabel1.Name = "linkLabel1";
-            this.linkLabel1.Size = new System.Drawing.Size(55, 16);
-            this.linkLabel1.TabIndex = 21;
+            this.linkLabel1.Size = new System.Drawing.Size(60, 18);
+            this.linkLabel1.TabIndex = 3;
             this.linkLabel1.TabStop = true;
             this.linkLabel1.Text = "Sign Up";
             this.linkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
             // 
             // LoginForm
             // 
+            this.AcceptButton = this.btnLogin;
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);

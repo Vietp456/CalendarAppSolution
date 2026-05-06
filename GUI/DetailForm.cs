@@ -22,6 +22,7 @@ namespace OOAD_CALENDAR.GUI
         private Appointment _currentAppt;
         private GroupMeeting _currentGroupMeeting;
 
+        private UserBLL _userBLL = new UserBLL();
         private AppointmentBLL _appointmentBLL = new AppointmentBLL();
         private GroupMeetingBLL _groupMeetingBLL = new GroupMeetingBLL();
         public DetailForm(Guid eventId, bool isGroupMeeting)
@@ -82,6 +83,9 @@ namespace OOAD_CALENDAR.GUI
             {
                 lbName.Text = "Group Meeting Name:";
                 ListAddedUser.Visible = true;
+                
+                txtHost.Visible = true;
+                label2.Visible = true;
 
                 // Lấy thông tin Group Meeting
                 var groupMeetings = _groupMeetingBLL.GetMyGroupMeetings(GlobalContext.CurrentUserId);
@@ -89,6 +93,7 @@ namespace OOAD_CALENDAR.GUI
 
                 if (_currentGroupMeeting != null)
                 {
+                    txtHost.Text= _userBLL.GetUserById(_currentGroupMeeting.hostId).username;
                     tbName.Text = _currentGroupMeeting.name;
                     tbLocation.Text = _currentGroupMeeting.location;
                     rtbDescription.Text = _currentGroupMeeting.description;
@@ -112,6 +117,7 @@ namespace OOAD_CALENDAR.GUI
                 }
             }
 
+            
             btEdit.Visible = _canEdit;
             btDelete.Visible = _canEdit;
         }

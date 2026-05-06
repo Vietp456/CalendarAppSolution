@@ -41,6 +41,7 @@ namespace OOAD_CALENDAR.GUI
 
         void LoadLayout()
         {
+            lblHello.Text = "Xin chào: " + GlobalContext.CurrentUsername;
             tlpCalendar.Controls.Clear();
 
             for (int h = 0; h < 24; h++)
@@ -229,5 +230,31 @@ namespace OOAD_CALENDAR.GUI
 
             LoadLayout();
         }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+
+            DialogResult result = MessageBox.Show("Are you sure you want to logout?", "Confirm Logout", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                
+                this.Close();
+                LoginForm loginForm = new LoginForm();
+                loginForm.Show();
+            }
+
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show("Are you sure you want to exit?", "Confirm Exit", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (result == DialogResult.Yes)
+            {
+
+                Application.Exit();
+            }
+        }
+
     }
 }

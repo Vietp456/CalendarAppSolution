@@ -45,6 +45,8 @@
             this.lbReminder = new System.Windows.Forms.Label();
             this.btDelete = new System.Windows.Forms.Button();
             this.btEdit = new System.Windows.Forms.Button();
+            this.txtHost = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -53,7 +55,7 @@
             this.btnOK.Location = new System.Drawing.Point(599, 380);
             this.btnOK.Name = "btnOK";
             this.btnOK.Size = new System.Drawing.Size(98, 26);
-            this.btnOK.TabIndex = 38;
+            this.btnOK.TabIndex = 8;
             this.btnOK.Text = "OK";
             this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
@@ -64,7 +66,7 @@
             this.dtpEndTime.Location = new System.Drawing.Point(117, 380);
             this.dtpEndTime.Name = "dtpEndTime";
             this.dtpEndTime.Size = new System.Drawing.Size(200, 22);
-            this.dtpEndTime.TabIndex = 36;
+            this.dtpEndTime.TabIndex = 5;
             // 
             // dtpStartTime
             // 
@@ -72,7 +74,7 @@
             this.dtpStartTime.Location = new System.Drawing.Point(117, 339);
             this.dtpStartTime.Name = "dtpStartTime";
             this.dtpStartTime.Size = new System.Drawing.Size(200, 22);
-            this.dtpStartTime.TabIndex = 37;
+            this.dtpStartTime.TabIndex = 4;
             // 
             // rtbDescription
             // 
@@ -80,7 +82,7 @@
             this.rtbDescription.Location = new System.Drawing.Point(41, 215);
             this.rtbDescription.Name = "rtbDescription";
             this.rtbDescription.Size = new System.Drawing.Size(259, 76);
-            this.rtbDescription.TabIndex = 35;
+            this.rtbDescription.TabIndex = 2;
             this.rtbDescription.Text = "";
             // 
             // tbLocation
@@ -89,7 +91,7 @@
             this.tbLocation.Location = new System.Drawing.Point(41, 149);
             this.tbLocation.Name = "tbLocation";
             this.tbLocation.Size = new System.Drawing.Size(259, 22);
-            this.tbLocation.TabIndex = 32;
+            this.tbLocation.TabIndex = 1;
             // 
             // lbDescription
             // 
@@ -106,7 +108,7 @@
             this.tbName.Location = new System.Drawing.Point(41, 80);
             this.tbName.Name = "tbName";
             this.tbName.Size = new System.Drawing.Size(259, 22);
-            this.tbName.TabIndex = 33;
+            this.tbName.TabIndex = 0;
             // 
             // lbEndTime
             // 
@@ -149,9 +151,9 @@
             this.ListAddedUser.Enabled = false;
             this.ListAddedUser.FormattingEnabled = true;
             this.ListAddedUser.ItemHeight = 16;
-            this.ListAddedUser.Location = new System.Drawing.Point(339, 30);
+            this.ListAddedUser.Location = new System.Drawing.Point(339, 94);
             this.ListAddedUser.Name = "ListAddedUser";
-            this.ListAddedUser.Size = new System.Drawing.Size(144, 372);
+            this.ListAddedUser.Size = new System.Drawing.Size(144, 308);
             this.ListAddedUser.TabIndex = 43;
             // 
             // pictureBox1
@@ -170,7 +172,7 @@
             this.cbReminder.Location = new System.Drawing.Point(113, 301);
             this.cbReminder.Name = "cbReminder";
             this.cbReminder.Size = new System.Drawing.Size(121, 24);
-            this.cbReminder.TabIndex = 46;
+            this.cbReminder.TabIndex = 3;
             // 
             // lbReminder
             // 
@@ -186,7 +188,7 @@
             this.btDelete.Location = new System.Drawing.Point(535, 338);
             this.btDelete.Name = "btDelete";
             this.btDelete.Size = new System.Drawing.Size(75, 23);
-            this.btDelete.TabIndex = 47;
+            this.btDelete.TabIndex = 6;
             this.btDelete.Text = "Delete";
             this.btDelete.UseVisualStyleBackColor = true;
             this.btDelete.Click += new System.EventHandler(this.btDelete_Click);
@@ -196,16 +198,37 @@
             this.btEdit.Location = new System.Drawing.Point(683, 338);
             this.btEdit.Name = "btEdit";
             this.btEdit.Size = new System.Drawing.Size(75, 23);
-            this.btEdit.TabIndex = 47;
+            this.btEdit.TabIndex = 7;
             this.btEdit.Text = "Edit";
             this.btEdit.UseVisualStyleBackColor = true;
             this.btEdit.Click += new System.EventHandler(this.btEdit_Click);
+            // 
+            // txtHost
+            // 
+            this.txtHost.Location = new System.Drawing.Point(363, 48);
+            this.txtHost.Name = "txtHost";
+            this.txtHost.ReadOnly = true;
+            this.txtHost.Size = new System.Drawing.Size(142, 22);
+            this.txtHost.TabIndex = 48;
+            this.txtHost.Visible = false;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(319, 50);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(38, 16);
+            this.label2.TabIndex = 47;
+            this.label2.Text = "Host:";
+            this.label2.Visible = false;
             // 
             // DetailForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.txtHost);
+            this.Controls.Add(this.label2);
             this.Controls.Add(this.btEdit);
             this.Controls.Add(this.btDelete);
             this.Controls.Add(this.cbReminder);
@@ -253,5 +276,7 @@
         private System.Windows.Forms.Label lbReminder;
         private System.Windows.Forms.Button btDelete;
         private System.Windows.Forms.Button btEdit;
+        private System.Windows.Forms.TextBox txtHost;
+        private System.Windows.Forms.Label label2;
     }
 }

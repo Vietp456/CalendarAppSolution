@@ -120,6 +120,8 @@ namespace OOAD_CALENDAR.DAL
             }
         }
 
+        
+
         public List<GroupMeeting> GetGroupMeetingsByDateRange(Guid userId, DateTime startDate, DateTime endDate)
         {
             using (var context = new OOAD_CALENDAR_DB())

@@ -54,7 +54,7 @@
             this.tbName.Location = new System.Drawing.Point(50, 76);
             this.tbName.Name = "tbName";
             this.tbName.Size = new System.Drawing.Size(259, 22);
-            this.tbName.TabIndex = 22;
+            this.tbName.TabIndex = 0;
             // 
             // lbName
             // 
@@ -95,7 +95,7 @@
             this.tbLocation.Location = new System.Drawing.Point(50, 145);
             this.tbLocation.Name = "tbLocation";
             this.tbLocation.Size = new System.Drawing.Size(259, 22);
-            this.tbLocation.TabIndex = 22;
+            this.tbLocation.TabIndex = 1;
             // 
             // lbDescription
             // 
@@ -111,7 +111,7 @@
             this.rtbDescription.Location = new System.Drawing.Point(50, 211);
             this.rtbDescription.Name = "rtbDescription";
             this.rtbDescription.Size = new System.Drawing.Size(259, 96);
-            this.rtbDescription.TabIndex = 24;
+            this.rtbDescription.TabIndex = 2;
             this.rtbDescription.Text = "";
             // 
             // dtpStartTime
@@ -119,7 +119,7 @@
             this.dtpStartTime.Location = new System.Drawing.Point(126, 335);
             this.dtpStartTime.Name = "dtpStartTime";
             this.dtpStartTime.Size = new System.Drawing.Size(200, 22);
-            this.dtpStartTime.TabIndex = 25;
+            this.dtpStartTime.TabIndex = 3;
             // 
             // lbStartTime
             // 
@@ -144,14 +144,14 @@
             this.dtpEndTime.Location = new System.Drawing.Point(126, 376);
             this.dtpEndTime.Name = "dtpEndTime";
             this.dtpEndTime.Size = new System.Drawing.Size(200, 22);
-            this.dtpEndTime.TabIndex = 25;
+            this.dtpEndTime.TabIndex = 4;
             // 
             // btDelete
             // 
             this.btDelete.Location = new System.Drawing.Point(550, 381);
             this.btDelete.Name = "btDelete";
             this.btDelete.Size = new System.Drawing.Size(98, 26);
-            this.btDelete.TabIndex = 26;
+            this.btDelete.TabIndex = 8;
             this.btDelete.Text = "Delete";
             this.btDelete.UseVisualStyleBackColor = true;
             // 
@@ -160,7 +160,7 @@
             this.btnOK.Location = new System.Drawing.Point(673, 381);
             this.btnOK.Name = "btnOK";
             this.btnOK.Size = new System.Drawing.Size(98, 26);
-            this.btnOK.TabIndex = 26;
+            this.btnOK.TabIndex = 6;
             this.btnOK.Text = "OK";
             this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
@@ -170,7 +170,7 @@
             this.btnCancel.Location = new System.Drawing.Point(420, 381);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(98, 26);
-            this.btnCancel.TabIndex = 26;
+            this.btnCancel.TabIndex = 7;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
@@ -190,7 +190,7 @@
             this.cbReminder.Location = new System.Drawing.Point(438, 337);
             this.cbReminder.Name = "cbReminder";
             this.cbReminder.Size = new System.Drawing.Size(121, 24);
-            this.cbReminder.TabIndex = 28;
+            this.cbReminder.TabIndex = 5;
             // 
             // AppointmentForm
             // 

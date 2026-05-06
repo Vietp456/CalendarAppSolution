@@ -41,8 +41,9 @@ namespace OOAD_CALENDAR.GUI
 
                 MessageBox.Show("Đăng nhập thành công!");
 
-                // Mở MainForm và ẩn LoginForm
+                
                 MainForm mainForm = new MainForm();
+               
                 mainForm.Show();
                 this.Hide();
             }
@@ -63,7 +64,5 @@ namespace OOAD_CALENDAR.GUI
             base.OnFormClosed(e);
             Application.Exit();
         }
-
-        
     }
 }

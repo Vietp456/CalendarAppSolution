@@ -26,6 +26,26 @@ namespace OOAD_CALENDAR.DAL
             }
         }
 
+        public List<User> GetListUsersBySearch(string search)
+        {
+            using (var context = new OOAD_CALENDAR_DB())
+            {
+                return context.Users.Where(u => u.username.Contains(search)).ToList();
+            }
+        }
+
+        public User GetUserById(Guid id)
+        {
+            using (var context = new OOAD_CALENDAR_DB())
+            {
+                return context.Users.FirstOrDefault(u => u.userId == id);
+            }
+        }
+
+        
+
+
+       
         public List<User> GetAllUsers()
         {
             using (var context = new OOAD_CALENDAR_DB())
